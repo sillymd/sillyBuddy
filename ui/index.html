@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SillyWorkbuddy</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/views.css">
+</head>
+<body>
+  <div class="sw-app">
+    <aside class="sw-sidebar">
+      <div class="sw-brand">
+        <img class="sw-brand-logo" src="assets/logo.png" alt="">
+        <div class="sw-brand-text">
+          <div class="sw-brand-name">SillyWorkbuddy</div>
+          <div class="sw-brand-sub">WorkBuddy 账号数据助手</div>
+        </div>
+      </div>
+
+      <nav class="sw-nav" id="sw-nav" role="tablist" aria-label="主导航" aria-orientation="vertical">
+        <button type="button" class="sw-nav-item" role="tab" id="tab-migrate" aria-selected="false" aria-controls="panel-migrate" data-tab="migrate" tabindex="-1">
+          <span class="sw-nav-icon" aria-hidden="true"></span>
+          <span class="sw-nav-label">数据迁移</span>
+        </button>
+        <button type="button" class="sw-nav-item" role="tab" id="tab-accounts" aria-selected="false" aria-controls="panel-accounts" data-tab="accounts" tabindex="-1">
+          <span class="sw-nav-icon" aria-hidden="true"></span>
+          <span class="sw-nav-label">账号与切换</span>
+        </button>
+        <button type="button" class="sw-nav-item" role="tab" id="tab-verify" aria-selected="false" aria-controls="panel-verify" data-tab="verify" tabindex="-1">
+          <span class="sw-nav-icon" aria-hidden="true"></span>
+          <span class="sw-nav-label">迁移校验</span>
+        </button>
+        <button type="button" class="sw-nav-item" role="tab" id="tab-backups" aria-selected="false" aria-controls="panel-backups" data-tab="backups" tabindex="-1">
+          <span class="sw-nav-icon" aria-hidden="true"></span>
+          <span class="sw-nav-label">备份与恢复</span>
+        </button>
+      </nav>
+
+      <div class="sw-sidebar-foot">
+        <div class="sw-dirbox" aria-label="数据目录">
+          <div class="sw-dirbox-top">
+            <span class="sw-dir-label">数据目录</span>
+            <span class="sw-pill sw-pill-neutral" id="dir-mode-pill">自动</span>
+          </div>
+          <div class="sw-dir-path" id="dir-path">检测中…</div>
+          <div class="sw-dir-actions">
+            <button type="button" class="sw-dir-btn" id="dir-pick">选择…</button>
+            <button type="button" class="sw-dir-btn" id="dir-reset" disabled>恢复自动</button>
+            <button type="button" class="sw-dir-btn" id="dir-open" disabled>打开</button>
+          </div>
+        </div>
+        <div class="sw-foot-row">
+          <button type="button" class="sw-theme-btn" id="theme-btn" title="切换主题" aria-label="切换主题">
+            <span id="theme-ico" aria-hidden="true"></span>
+            <span id="theme-label" class="sw-theme-label">跟随系统</span>
+          </button>
+          <span class="sw-version" id="app-version">v0.1.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="sw-main">
+      <div class="sw-main-inner" id="main-scroller">
+        <header class="sw-header" id="main-header">
+          <div class="sw-header-titles">
+            <h1 class="sw-title" id="view-title">数据迁移</h1>
+            <p class="sw-subtitle" id="view-subtitle"></p>
+          </div>
+          <div class="sw-header-actions" id="view-actions"></div>
+        </header>
+        <div class="sw-content">
+          <section class="sw-panel" role="tabpanel" id="panel-migrate" aria-labelledby="tab-migrate" tabindex="0" hidden></section>
+          <section class="sw-panel" role="tabpanel" id="panel-accounts" aria-labelledby="tab-accounts" tabindex="0" hidden></section>
+          <section class="sw-panel" role="tabpanel" id="panel-verify" aria-labelledby="tab-verify" tabindex="0" hidden></section>
+          <section class="sw-panel" role="tabpanel" id="panel-backups" aria-labelledby="tab-backups" tabindex="0" hidden></section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toasts" class="sw-toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script defer src="js/tauri.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/views/migrate.js"></script>
+  <script defer src="js/views/accounts.js"></script>
+  <script defer src="js/views/verify.js"></script>
+  <script defer src="js/views/backups.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

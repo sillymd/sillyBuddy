@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SillyWorkbuddy",
+  "mainBinaryName": "SillyWorkbuddy",
+  "version": "0.1.0",
+  "identifier": "com.sillymd.sillyworkbuddy",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "SillyWorkbuddy",
+        "width": 1120,
+        "height": 780,
+        "minWidth": 960,
+        "minHeight": 640,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "shortDescription": "WorkBuddy 本地账号数据迁移与引导式切换",
+    "longDescription": "SillyWorkbuddy 帮助你把 WorkBuddy 本地数据（本地会话、空间、自动化、个人目录）从旧账号迁移到当前登录账号，并提供引导式账号切换、迁移校验与备份回滚。不读取、不修改登录凭据。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

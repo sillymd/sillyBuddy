@@ -1,0 +1,96 @@
+# SillyWorkbuddy CI：Windows + macOS 质量门与安装包构建。
+#
+# 该工作流假定 SillyWorkbuddy 目录本身是仓库根目录。若放入 monorepo 子目录，
+# 请把本文件移到仓库根的 .github/workflows/，并为每个 run 步骤添加
+# working-directory: SillyWorkbuddy，artifact 路径前缀改为 SillyWorkbuddy/target/...
+name: SillyWorkbuddy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: sillyworkbuddy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  quality:
+    name: Quality (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Core tests
+        run: cargo test -p sillyworkbuddy-core
+
+      - name: Build debug app
+        run: cargo build -p sillyworkbuddy
+
+  bundle:
+    name: Bundle (${{ matrix.os }})
+    needs: quality
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: sillyworkbuddy-windows
+            paths: |
+              target/release/bundle/nsis/*.exe
+              target/release/bundle/msi/*.msi
+          # 仅上传 .dmg：.app 是含符号链接的目录，upload-artifact 不保留 macOS 符号链接
+          - os: macos-latest
+            artifact: sillyworkbuddy-macos
+            paths: |
+              target/release/bundle/dmg/*.dmg
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Build installers
+        run: cargo tauri build
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.paths }}
+          if-no-files-found: error

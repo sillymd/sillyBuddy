@@ -1,0 +1,9 @@
+/target
+**/target
+/src-tauri/gen/schemas
+/src-tauri/target
+node_modules
+.tmp
+*.log
+.DS_Store
+Thumbs.db

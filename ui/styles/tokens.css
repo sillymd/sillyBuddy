@@ -1,0 +1,85 @@
+/* SillyWorkbuddy 设计令牌：浅色为默认，深色由 <html data-theme="dark"> 切换（theme.js 结合 prefers-color-scheme 解析）。 */
+:root {
+  color-scheme: light;
+
+  --bg: #F5F7FA;
+  --bg-blur: rgba(245, 247, 250, 0.86);
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --ink: #0F1B2D;
+  --ink-2: #4A5A6F;
+  --ink-3: #5E6E82;
+
+  --accent: #1B4B8F;
+  --accent-hover: #123A72;
+  --accent-2: #2C6FBF;
+  --accent-soft: #EAF1FB;
+  --accent-ink: #FFFFFF;
+
+  --ok: #0F7B5F;
+  --ok-soft: #E4F3EE;
+  --warn: #B45309;
+  --warn-soft: #FCF0E1;
+  --danger: #C0392B;
+  --danger-hover: #9F2E22;
+  --danger-soft: #FBEAE8;
+
+  --glow: rgba(44, 111, 191, 0.12);
+  --overlay: rgba(8, 15, 28, 0.5);
+  --shadow-card: 0 1px 2px rgba(15, 27, 45, 0.05), 0 6px 18px rgba(15, 27, 45, 0.06);
+  --shadow-hover: 0 2px 4px rgba(15, 27, 45, 0.07), 0 14px 30px rgba(15, 27, 45, 0.11);
+  --shadow-modal: 0 24px 64px rgba(8, 15, 28, 0.32);
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+
+  --ease: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --dur: 160ms;
+  --dur-fast: 120ms;
+  --dur-modal: 180ms;
+
+  --sidebar-w: 232px;
+  --content-max: 1180px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0B1220;
+  --bg-blur: rgba(11, 18, 32, 0.86);
+  --surface: #111A2B;
+  --surface-2: #18233A;
+  --border: #25324A;
+  --border-strong: #33425E;
+
+  --ink: #E8EEF7;
+  --ink-2: #A9B7CA;
+  --ink-3: #7C8BA4;
+
+  --accent: #6FA8FF;
+  --accent-hover: #8DBAFF;
+  --accent-2: #4C8FE8;
+  --accent-soft: #16294A;
+  --accent-ink: #0B1220;
+
+  --ok: #3CC79B;
+  --ok-soft: #12312A;
+  --warn: #F0A852;
+  --warn-soft: #33240F;
+  --danger: #F07263;
+  --danger-hover: #F58D80;
+  --danger-soft: #361715;
+
+  --glow: rgba(111, 168, 255, 0.10);
+  --overlay: rgba(2, 6, 14, 0.66);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 14px 30px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.6);
+}
